@@ -1,0 +1,163 @@
+<!doctype html>
+<html lang="zh-CN">
+  <head>
+    <meta charset="UTF-8">
+    <meta
+      name="viewport"
+      content="width=device-width, initial-scale=1, viewport-fit=cover"
+    >
+    <meta name="theme-color" content="#0d4f4b">
+    <meta name="apple-mobile-web-app-capable" content="yes">
+    <meta name="mobile-web-app-capable" content="yes">
+    <meta
+      name="apple-mobile-web-app-status-bar-style"
+      content="black-translucent"
+    >
+    <meta name="apple-mobile-web-app-title" content="PASI评分">
+    <meta
+      name="description"
+      content="供皮肤科专业人员使用的银屑病PASI快速评分工具"
+    >
+    <link rel="apple-touch-icon" href="./icon.png">
+    <link rel="icon" href="./icon.png">
+    <link rel="stylesheet" href="./styles.css">
+    <title>银屑病 PASI 快速评分</title>
+  </head>
+  <body>
+    <div id="app">
+      <header class="app-header">
+        <div class="brand-lockup">
+          <span class="brand-mark" aria-hidden="true">P</span>
+          <div>
+            <p>皮肤科专业工具</p>
+            <h1>银屑病 PASI 快速评分</h1>
+          </div>
+        </div>
+        <span class="privacy-chip">本地计算</span>
+      </header>
+
+      <main class="app-content">
+        <section
+          id="intro"
+          class="screen intro-screen"
+          data-screen-label="开始"
+        >
+          <div class="intro-index" aria-hidden="true">PASI / 01</div>
+          <p class="professional-label">供皮肤科专业人员使用</p>
+          <h2>四个区域，<br>快速完成标准 PASI</h2>
+          <p class="intro-copy">
+            依次评估头部、上肢、躯干和下肢的红斑、浸润／增厚、鳞屑及皮损面积。
+          </p>
+
+          <ol class="region-preview" aria-label="PASI四个身体区域">
+            <li><span>01</span><b>头部</b><small>权重 0.1</small></li>
+            <li><span>02</span><b>上肢</b><small>权重 0.2</small></li>
+            <li><span>03</span><b>躯干</b><small>权重 0.3</small></li>
+            <li><span>04</span><b>下肢</b><small>权重 0.4</small></li>
+          </ol>
+
+          <button id="start-button" class="button button-primary" type="button">
+            开始评分
+            <span aria-hidden="true">→</span>
+          </button>
+          <p class="privacy-note">
+            不收集姓名或病历信息，评分仅在当前浏览器中计算。
+          </p>
+        </section>
+
+        <section
+          id="assessment"
+          class="screen"
+          data-screen-label="分区评分"
+          hidden
+        >
+          <div class="assessment-status">
+            <div>
+              <span id="step-label">第 1/4 步</span>
+              <strong id="live-total" aria-live="polite">PASI 0.0</strong>
+            </div>
+            <div
+              class="progress-track"
+              role="progressbar"
+              aria-label="评分进度"
+              aria-valuemin="1"
+              aria-valuemax="4"
+              aria-valuenow="1"
+            >
+              <span id="progress-bar"></span>
+            </div>
+          </div>
+
+          <div id="region-view"></div>
+
+          <div class="navigation-actions">
+            <button id="back-button" class="button button-quiet" type="button">
+              上一步
+            </button>
+            <button id="next-button" class="button button-primary" type="button">
+              下一步
+              <span aria-hidden="true">→</span>
+            </button>
+          </div>
+        </section>
+
+        <section
+          id="result"
+          class="screen result-screen"
+          data-screen-label="评分结果"
+          hidden
+        >
+          <p class="result-kicker">评分完成</p>
+          <div class="score-lockup">
+            <span>PASI</span>
+            <strong id="result-score">0.0</strong>
+            <small>/ 72</small>
+          </div>
+          <p id="result-band" class="result-band"></p>
+
+          <div id="breakdown" class="breakdown"></div>
+
+          <aside class="medical-boundary">
+            <strong>结果边界</strong>
+            <p>
+              本结果仅为 PASI 维度参考，不能单独代替银屑病诊断或综合严重程度判定。应结合
+              BSA、DLQI、特殊部位和关节受累综合评估。
+            </p>
+          </aside>
+
+          <div class="result-actions">
+            <button id="copy-button" class="button button-quiet" type="button">
+              复制结果
+            </button>
+            <button id="reset-button" class="button button-primary" type="button">
+              重新评分
+            </button>
+          </div>
+
+          <div id="manual-copy" class="manual-copy" hidden>
+            <div>
+              <strong>自动复制不可用，请长按下方文字复制</strong>
+              <button id="close-copy-button" type="button" aria-label="关闭复制文本">
+                关闭
+              </button>
+            </div>
+            <textarea id="copy-output" readonly aria-label="PASI评分结果文本"></textarea>
+          </div>
+        </section>
+      </main>
+
+      <footer class="app-footer">
+        <a
+          href="https://www.pifukezazhi.com/CN/10.35541/cjd.20220839"
+          target="_blank"
+          rel="noreferrer"
+        >
+          医学依据：《中国银屑病诊疗指南（2023版）》
+        </a>
+        <span>仅供专业评估参考</span>
+      </footer>
+    </div>
+
+    <script type="module" src="./app.js"></script>
+  </body>
+</html>
